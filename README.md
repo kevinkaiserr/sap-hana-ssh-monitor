@@ -1,6 +1,6 @@
 # Agentless SAP HANA Network & Session Telemetry Pipeline
 
-A lightweight, containerized observability stack designed to monitor real-time network throughput and active database session concurrency on a production SAP HANA server without installing third-party agents on the database host.
+A lightweight, containerized observability stack designed to monitor real time network throughput and active database session concurrency on a production SAP HANA server without installing third party agents on the database host.
 
 ## Architecture
 
@@ -26,7 +26,7 @@ flowchart LR
 
 ## Key Engineering Highlights
 * **Agentless Telemetry Collection:** Uses a custom Python HTTP exporter (`sap-ssh-exporter`) executing `ss` and reading `/proc/net/dev` over SSH to track RX/TX bandwidth, packet rates, and `ESTABLISHED` TCP connection pools across SAP HANA SQL (`30015`), SystemDB (`30000`), and web service ports without modifying the production OS.
-* **Low-Overhead SSH Multiplexing:** Implements OpenSSH `ControlMaster` connection persistence to reuse an authenticated socket across 15-second scrape cycles, reducing collection latency to sub-200ms and preventing handshake CPU overhead.
+* **Low Overhead SSH Multiplexing:** Implements OpenSSH `ControlMaster` connection persistence to reuse an authenticated socket across 15 second scrape cycles, reducing collection latency to sub 200ms and preventing handshake CPU overhead.
 * **Containerized Stack:** Runs the custom exporter, Prometheus, and Grafana on an isolated Docker bridge network (`monitor-net`) hosted on a lightweight Linux VM in Proxmox VE.
 * **Operational Visibility:** Uses PromQL `rate()` and `last_over_time()` queries in Grafana to separate baseline SAP application server connection pools from sudden user concurrency spikes or bandwidth bottlenecks.
 
