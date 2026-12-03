@@ -3,6 +3,7 @@
 A lightweight, containerized observability stack designed to monitor real time network throughput and active database session concurrency on a production SAP HANA server without installing third party agents on the database host.
 
 ## Architecture
+![SAP HANA Grafana Dashboard](DASHBOARD Preview.png)
 
 ```mermaid
 flowchart LR
